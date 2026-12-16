@@ -424,8 +424,6 @@ Script:
 
 ### 9.1 Test Performance
 
-<PRIVATE_PLACEHOLDER>
-
 | Metric | Result |
 |---|---:|
 | Test images | 9,273 |
