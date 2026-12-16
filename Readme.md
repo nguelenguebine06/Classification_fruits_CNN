@@ -311,12 +311,6 @@ image = image.astype(np.float32)
 image /= 255.0
 ```
 
-Mathematically:
-
-\[
-I_{\text{normalized}} = \frac{I_{\text{original}}}{255}
-\]
-
 ### 6.4 TensorFlow Dataset Pipeline
 
 The pipeline was implemented in:
