@@ -581,20 +581,121 @@ Overall, the EDA established a visual and statistical baseline for the dataset a
 
 ---
 
-## 5. Next Steps: CNN Data Preparation
+## 5. Data Preparation
 
-Following the completion of the EDA, the project moves to the data preparation stage.
+This phase focuses on preparing a structured and reliable dataset for CNN training. It follows the exploratory data analysis (EDA) and establishes the data organization required for the subsequent preprocessing and model development stages.
 
-The next objectives are:
+### 5.1. Dataset Manifest Generation
 
-1. **Dataset organization:** Load the selected Apple, Banana and Cherry images and associate each image with its corresponding class label.
-2. **Image preprocessing:** Prepare image tensors while preserving the selected resolution of 100 × 100 pixels.
-3. **Pixel normalization:** Scale pixel values to a suitable numerical range for neural network training.
-4. **Dataset splitting:** Prepare training, validation and test datasets.
-5. **Input pipeline:** Build an efficient TensorFlow/Keras data pipeline adapted to the available hardware.
+A dataset manifest was created to centralize the metadata associated with each image.
 
-The subsequent stage will focus on designing and training a Convolutional Neural Network (CNN) from scratch using TensorFlow/Keras.
+The manifest was generated using `11_create_dataset_manifest.py` and exported to:
 
-The project will then evaluate the model's classification performance and investigate whether background segmentation provides a measurable benefit compared with using the original images.
+`data/dataset_manifest.csv`
 
+Each record contains the following information:
+
+| Column | Description |
+|---|---|
+| `image_path` | Absolute path to the image |
+| `class_name` | Main classification label: Apple, Banana or Cherry |
+| `variety_name` | Original fruit variety |
+| `split` | Original dataset partition: train or test |
+
+The original 52 varieties were preserved as metadata, while the classification task was restricted to three main classes.
+
+**Dataset summary:**
+
+| Class | Varieties | Training Images | Test Images |
+|---|---:|---:|---:|
+| Apple | 30 | 16,571 | 5,506 |
+| Banana | 6 | 2,141 | 719 |
+| Cherry | 16 | 9,182 | 3,048 |
+| **Total** | **52** | **27,894** | **9,273** |
+
+The resulting manifest contains 37,167 image records.
+
+### 5.2. Dataset Manifest Validation
+
+The manifest was validated using `12_validate_dataset_manifest.py`.
+
+The validation process included:
+
+- Verification of required columns.
+- Detection of missing values.
+- Verification that all referenced image paths exist.
+- Detection of duplicate image paths.
+- Verification of the three expected classes.
+- Verification of the original Training and Test partitions.
+- Verification of the number of varieties per class.
+
+**Validation result:** All checks passed successfully. No missing values, invalid image paths or duplicate paths were detected.
+
+### 5.3. Training, Validation and Test Split
+
+The original Training partition was divided into two subsets to create independent training and validation datasets.
+
+The split was performed using Scikit-learn's `train_test_split` function, with stratification based on the main fruit class.
+
+Configuration:
+
+- Training proportion: 80%
+- Validation proportion: 20%
+- Random state: 42
+- Stratification variable: `class_name`
+
+The original Test partition was preserved without modification to ensure an independent final evaluation.
+
+The resulting manifest was exported to:
+
+`data/dataset_manifest_split.csv`
+
+**Final dataset distribution:**
+
+| Dataset | Number of Images | Proportion |
+|---|---:|---:|
+| Training | 22,315 | 60.05% |
+| Validation | 5,579 | 15.01% |
+| Test | 9,273 | 24.94% |
+| **Total** | **37,167** | **100%** |
+
+**Class distribution after splitting:**
+
+| Class | Training | Validation | Test |
+|---|---:|---:|---:|
+| Apple | 13,257 | 3,314 | 5,506 |
+| Banana | 1,713 | 428 | 719 |
+| Cherry | 7,345 | 1,837 | 3,048 |
+
+The class proportions remain approximately consistent across all three subsets.
+
+This stratified approach preserves the original class distribution while ensuring that the validation and test datasets remain separate from the training data.
+
+### 5.4. Methodological Considerations
+
+Several decisions were made during dataset preparation:
+
+- **Three-class classification:** Apple, Banana and Cherry are the target classes.
+- **Variety preservation:** Original variety information is retained for subsequent performance analysis.
+- **Stratified splitting:** The split is performed at the class level, not at the variety level. Consequently, varieties may appear in both Training and Validation.
+- **Independent test set:** The official Test partition is kept untouched and reserved for final model evaluation.
+- **Reproducibility:** A fixed random seed (`random_state=42`) ensures that the split can be reproduced.
+
+The validation set will be used for model selection and hyperparameter tuning. The test set will only be used for final evaluation.
+
+### 5.5. Data Preparation Status
+
+The following components have been completed:
+
+| Component | Status |
+|---|---|
+| Dataset manifest generation | Completed |
+| Manifest integrity validation | Completed |
+| Training / Validation split | Completed |
+| Test partition preservation | Completed |
+| Image loading and preprocessing | Pending |
+| Pixel normalization | Pending |
+| TensorFlow input pipeline | Pending |
+
+The next stage will focus on image preprocessing, including image loading with OpenCV, color space conversion, data type conversion and pixel normalization before feeding the images into the CNN.
 *The project structure will evolve as development progresses.*

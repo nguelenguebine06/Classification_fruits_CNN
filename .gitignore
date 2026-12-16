@@ -24,3 +24,11 @@ Thumbs.db
 
 # Logs
 *.log
+# Dataset generated / split data
+data/
+# Trained models and checkpoints
+models/*.keras
+models/*.h5
+models/*.weights.h5
+# Real test images
+image_test/
