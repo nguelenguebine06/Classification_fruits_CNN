@@ -1,4 +1,4 @@
-
+/*.py
 # Dataset
 fruits-360_100x100/
 
@@ -27,8 +27,13 @@ Thumbs.db
 # Dataset generated / split data
 data/
 # Trained models and checkpoints
-models/*.keras
-models/*.h5
-models/*.weights.h5
+# Model artifacts and experiment outputs
+models/
 # Real test images
 image_test/
+# Experimental results
+results/
+
+# Generated visualizations
+graphiques/
+image_test_generated/

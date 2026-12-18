@@ -1,0 +1,18 @@
+# Classification
+CLASS_NAMES = ["Apple", "Banana", "Cherry"]
+NUM_CLASSES = len(CLASS_NAMES)
+
+# Image configuration
+IMAGE_SIZE = (100, 100)
+IMAGE_CHANNELS = 3
+INPUT_SHAPE = (*IMAGE_SIZE, IMAGE_CHANNELS)
+
+# Training configuration
+BATCH_SIZE = 32
+RANDOM_SEED = 42
+LEARNING_RATE = 0.001
+
+# Data augmentation
+AUGMENTATION_ROTATION = 0.05
+AUGMENTATION_TRANSLATION = 0.05
+AUGMENTATION_ZOOM = 0.10
